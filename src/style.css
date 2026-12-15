@@ -1,0 +1,41 @@
+/* Дополнительные стили поверх Bootstrap, повторяющие оформление layout. */
+body {
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.home-background {
+  min-height: 100vh;
+  background-image: url("/assets/images/hotel.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.match-height {
+  height: 100%;
+}
+.card .card-body {
+  position: relative;
+  z-index: 2;
+}
+
+.room-card-overlay {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.room-card-overlay a,
+.room-card-overlay label,
+.room-card-overlay input {
+  pointer-events: auto;
+}
+
+.room-details-link {
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+  cursor: pointer;
+}

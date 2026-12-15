@@ -1,0 +1,433 @@
+opencollection: 1.0.0
+info:
+  name: HOTEL API
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+items:
+  - info:
+      name: Аутентификация и выход
+      type: folder
+      seq: 1
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: Аутентификация администрация
+          type: http
+          seq: 1
+        http:
+          method: POST
+          url: https://server.vippo.ru/api/login
+          headers:
+            - name: Content-Type
+              value: application/json
+          body:
+            type: json
+            data: "{\r\n   \"login\": \"admin\",\r\n   \"password\": \"admin\"\r\n}"
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+          omitHeaders:
+            - content-type
+      - info:
+          name: Аутентификация менеджера
+          type: http
+          seq: 2
+        http:
+          method: POST
+          url: https://server.vippo.ru/api/login
+          headers:
+            - name: Content-Type
+              value: application/json
+          body:
+            type: json
+            data: "{\r\n   \"login\": \"manager\",\r\n   \"password\": \"manager\"\r\n}"
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+          omitHeaders:
+            - content-type
+      - info:
+          name: Выход администратора
+          type: http
+          seq: 3
+        http:
+          method: GET
+          url: https://server.vippo.ru/api/logout
+          headers:
+            - name: Content-Type
+              value: application/json
+          auth:
+            type: bearer
+            token: d7x119J0NXk4ta3FQroaBzJ7jXle0Haq
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+          omitHeaders:
+            - content-type
+      - info:
+          name: Выход менеджера
+          type: http
+          seq: 4
+        http:
+          method: GET
+          url: https://server.vippo.ru/api/logout
+          auth:
+            type: bearer
+            token: '{{token}}'
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+  - info:
+      name: Функционал гостя
+      type: folder
+      seq: 2
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: Просмотр заявки
+          type: http
+          seq: 5
+        http:
+          method: GET
+          url: https://server.vippo.ru/api/booking/t0fVxfT
+          headers:
+            - name: Content-Type
+              value: application/json
+          body:
+            type: json
+            data: ''
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: Просмотр одной категории номеров
+          type: http
+          seq: 2
+        http:
+          method: GET
+          url: https://server.vippo.ru/api/category/1
+          headers:
+            - name: Content-Type
+              value: application/json
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: Просмотр списка категорий номеров
+          type: http
+          seq: 1
+        http:
+          method: GET
+          url: https://server.vippo.ru/api/category
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: Сведения о стоимости проживания по датам
+          type: http
+          seq: 3
+        http:
+          method: GET
+          url: https://server.vippo.ru/api/calculation
+          headers:
+            - name: Content-Type
+              value: application/json
+          body:
+            type: json
+            data: "{\r\n   \"arr_date\": \"2025-03-06\",\r\n   \"dep_date\": \"2025-03-20\",\r\n   \"room_category_id\": 1\r\n}"
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: Создание заявки на бронирование
+          type: http
+          seq: 4
+        http:
+          method: POST
+          url: https://server.vippo.ru/api/booking
+          headers:
+            - name: Content-Type
+              value: application/json
+          body:
+            type: json
+            data: "{\r\n   \"arr_date\": \"2025-03-05\",\r\n   \"dep_date\": \"2025-03-20\",\r\n   \"room_category_id\": 2,\r\n   \"email\": \"admin@admin.ru\",\r\n   \"phone\": \"+7927175510\",\r\n   \"city\": \"Москва\",\r\n   \"guests\": [\r\n        {\r\n            \"name\": \"TestCase1_first_name\",\r\n            \"surname\": \"TestCase1_last_name\",\r\n            \"patronymic\": \"TestCase1_patronymic\",\r\n            \"birthday\": \"1990-02-20\",\r\n            \"gender\": \"м\",\r\n            \"document_type_id\": \"1\",\r\n            \"document_number\": \"\"\r\n        },\r\n        {\r\n            \"name\": \"TestCase2_first_name\",\r\n            \"surname\": \"TestCase2_last_name\",\r\n            \"birthday\": \"1992-09-22\",\r\n            \"gender\": \"ж\",\r\n            \"document_type_id\": \"1\",\r\n            \"document_number\": \"9922335577\"\r\n        }\r\n    ]  \r\n}"
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+  - info:
+      name: Функционал менеджера
+      type: folder
+      seq: 3
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: Работа с заявками на бронирование
+          type: folder
+          seq: 1
+        request:
+          auth: inherit
+        items:
+          - info:
+              name: Изменение статуса заявки
+              type: http
+              seq: 2
+            http:
+              method: PATCH
+              url: https://server.vippo.ru/api/booking/104
+              headers:
+                - name: Content-Type
+                  value: application/json
+              body:
+                type: json
+                data: "{\r\n    \"booking_status_id\": \"2\"\r\n}"
+              auth:
+                type: bearer
+                token: Sf3bLQ2EQqDk0ZApr10FFoEP9v4jPvJt
+            settings:
+              encodeUrl: true
+              timeout: 0
+              followRedirects: true
+              maxRedirects: 5
+              forwardAuthorizationHeader: false
+          - info:
+              name: Просмотр всех заявок
+              type: http
+              seq: 1
+            http:
+              method: GET
+              url: https://server.vippo.ru/api/booking
+              auth:
+                type: bearer
+                token: STw5eGe78qBQv5Wu4dl3JsqfLDlUay51
+            settings:
+              encodeUrl: true
+              timeout: 0
+              followRedirects: true
+              maxRedirects: 5
+              forwardAuthorizationHeader: false
+  - info:
+      name: Функционал администратора
+      type: folder
+      seq: 4
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: Работа с менеджерами
+          type: folder
+          seq: 1
+        request:
+          auth: inherit
+        items:
+          - info:
+              name: Добавление нового менеджера
+              type: http
+              seq: 2
+            http:
+              method: POST
+              url: https://server.vippo.ru/api/user
+              headers:
+                - name: Content-Type
+                  value: application/json
+              body:
+                type: multipart-form
+                data:
+                  - name: name
+                    type: text
+                    value: TestName_11
+                  - name: surname
+                    type: text
+                    value: TestSurName_11
+                  - name: patronymic
+                    type: text
+                    value: TestPatronymic_01
+                  - name: login
+                    type: text
+                    value: TestLogin_11
+                  - name: password
+                    type: text
+                    value: TestPassword_01
+                  - name: photo_file
+                    type: file
+                    value:
+                      - /C:/Users/Александр/Pictures/006.png
+              auth:
+                type: bearer
+                token: KwtzlnwZPP94oDwHlLkCZkl5hVrDrRjR
+            settings:
+              encodeUrl: true
+              timeout: 0
+              followRedirects: true
+              maxRedirects: 5
+              forwardAuthorizationHeader: false
+          - info:
+              name: Просмотр списка менеджеров
+              type: http
+              seq: 1
+            http:
+              method: GET
+              url: https://server.vippo.ru/api/user
+              auth:
+                type: bearer
+                token: KwtzlnwZPP94oDwHlLkCZkl5hVrDrRjR
+            settings:
+              encodeUrl: true
+              timeout: 0
+              followRedirects: true
+              maxRedirects: 5
+              forwardAuthorizationHeader: false
+          - info:
+              name: Увольнение менеджера
+              type: http
+              seq: 3
+            http:
+              method: GET
+              url: https://server.vippo.ru/api/user/6/to-dismiss
+              headers:
+                - name: Content-Type
+                  value: application/json
+              body:
+                type: json
+                data: ''
+              auth:
+                type: bearer
+                token: STw5eGe78qBQv5Wu4dl3JsqfLDlUay51
+            settings:
+              encodeUrl: true
+              timeout: 0
+              followRedirects: true
+              maxRedirects: 5
+              forwardAuthorizationHeader: false
+      - info:
+          name: Работа с прайсом
+          type: folder
+          seq: 2
+        request:
+          auth: inherit
+        items:
+          - info:
+              name: Изменение прайса для категории
+              type: http
+              seq: 3
+            http:
+              method: PATCH
+              url: https://server.vippo.ru/api/price/37
+              headers:
+                - name: Content-Type
+                  value: application/json
+              body:
+                type: json
+                data: "{\r\n    \"value\": \"1700\"\r\n}"
+              auth:
+                type: bearer
+                token: STw5eGe78qBQv5Wu4dl3JsqfLDlUay51
+            settings:
+              encodeUrl: true
+              timeout: 0
+              followRedirects: true
+              maxRedirects: 5
+              forwardAuthorizationHeader: false
+              omitHeaders:
+                - content-type
+          - info:
+              name: Просмотр списка прайсов
+              type: http
+              seq: 1
+            http:
+              method: GET
+              url: https://server.vippo.ru/api/price
+              headers:
+                - name: Content-Type
+                  value: application/json
+              auth:
+                type: bearer
+                token: ''
+            settings:
+              encodeUrl: true
+              timeout: 0
+              followRedirects: true
+              maxRedirects: 5
+              forwardAuthorizationHeader: false
+              omitHeaders:
+                - content-type
+          - info:
+              name: Создание прайса для категории Copy
+              type: http
+              seq: 2
+            http:
+              method: POST
+              url: https://server.vippo.ru/api/price
+              headers:
+                - name: Content-Type
+                  value: application/json
+              body:
+                type: json
+                data: "{\r\n    \"room_category_id\": \"1\",\r\n    \"value\": \"1000\",\r\n    \"start_date\": \"2021-12-05\"\r\n}"
+              auth:
+                type: bearer
+                token: STw5eGe78qBQv5Wu4dl3JsqfLDlUay51
+            settings:
+              encodeUrl: true
+              timeout: 0
+              followRedirects: true
+              maxRedirects: 5
+              forwardAuthorizationHeader: false
+              omitHeaders:
+                - content-type
+request:
+  variables:
+    - name: host
+      value: https://server.vippo.ru
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-12-07T08:07:51.827Z'
+    exportedUsing: Bruno
