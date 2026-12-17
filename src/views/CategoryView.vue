@@ -97,7 +97,7 @@ export default {
       category: null,
       loading: true,
       error: "",
-      fallbackImage: "/assets/images/placeholder-blue.png",
+      fallbackImage: `${import.meta.env.BASE_URL}assets/images/placeholder-blue.png`,
     };
   },
   created() {

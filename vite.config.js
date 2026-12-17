@@ -3,5 +3,6 @@ import vue from "@vitejs/plugin-vue";
 
 export default defineConfig({
   plugins: [vue()],
-  server: { host: '0.0.0.0' }
+  base: process.env.GITHUB_PAGES === "true" ? "./" : "/",
+  server: { host: "0.0.0.0" },
 });

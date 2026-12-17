@@ -352,7 +352,7 @@ export default {
       loading: true,
       error: "",
       bookingCode: "",
-      fallbackImage: "/assets/images/placeholder-blue.png",
+      fallbackImage: `${import.meta.env.BASE_URL}assets/images/placeholder-blue.png`,
       minimumArrivalDate: dateOffset(1),
       defaultDepartureDate: dateOffset(2),
     };
