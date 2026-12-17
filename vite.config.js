@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue' // или ваш плагин
+import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
-  base: './', // Делает пути относительными
+  base: './', 
   plugins: [vue()],
   server: { host: "0.0.0.0" },
+  baseUrl: "/hotel/"
 })
