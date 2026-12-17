@@ -1,8 +1,8 @@
-import { defineConfig } from "vite";
-import vue from "@vitejs/plugin-vue";
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue' // или ваш плагин
 
 export default defineConfig({
+  base: './', // Делает пути относительными
   plugins: [vue()],
-  base: process.env.GITHUB_PAGES === "true" ? "./" : "/",
   server: { host: "0.0.0.0" },
-});
+})

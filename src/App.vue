@@ -114,8 +114,12 @@ export default {
     return {
       bookingCode: "",
       authenticated: hasSession(),
-      isHome: this.$route.path === "/",
     };
+  },
+  computed: {
+    isHome() {
+      return this.$route.path === "/";
+    },
   },
   created() {},
   mounted() {
